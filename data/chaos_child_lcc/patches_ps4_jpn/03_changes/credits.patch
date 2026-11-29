@@ -1,0 +1,56 @@
+# Play the EN credits slideshow after the JP credits videos
+
+# In-game credits
+@@ macrosys2.scs
+ 645:
+# Keep track of the player skipping the ED
++    SetFlag 1822
+	 $T(65) = 0;
+	 $T(66) = 32;
+
+@@ macrosys2.scs
+ 650:
++    If (51 <= $W(78)) & ($W(78) <= 53), @label(play_credits_ingame)
++@label(return_ingame):
++    ResetFlag 1822
+     Return
++@label(play_credits_ingame):
++    FlagOnJump 1822, @label(return_ingame)
++    $W(78) = 63;
++    Jump 638
+ 651:
+# Movie ID
++    dd 63
+# Sets movie unlocked flag (disabled)
++    dd -1
+# Unused
++    dd -16777216
+# Fade (disabled)
++    dd -1
+# Unused
++    dd 0
+# Sets BGM unlocked flag (disabled)
++    dd -1
+# Turns off auto/skip modes (disabled)
++    dd -1
+
+
+# Movie menu credits
+@@ _startup_ps4.scs
+ 152:
+     Wait 1
+     AlbumMain
+     FlagOnJump 1805, 157
+     FlagOnJump 1311, 158
+     If $W(2301) == 255, 152
+     BGMstop
+     $W(6330) = 30;
+     PlayMovie $W(2301), 1
+     PlayMovieWait
++    If ($W(2301) < 51) | (53 < $W(2301)), @label(no_play_credits_moviemenu)
++    FlagOnJump 1822, @label(no_play_credits_moviemenu)
++    PlayMovie 63, 1
++    PlayMovieWait
++@label(no_play_credits_moviemenu):
+     CallRL 85, 64
+ *64:
