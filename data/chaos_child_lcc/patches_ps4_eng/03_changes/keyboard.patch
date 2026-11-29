@@ -1,5 +1,5 @@
 # Add Keyboard shortcuts to submenus
-# Labels for direct menu jumps are hard coded and start at 350
+# Labels for direct menu jumps are hard coded and start at 500
 @@ _startup_ps4.scs
  	KeyOnJump2 12, 1, 213
  	KeyOnJump2 21, 1, 193
@@ -9,17 +9,17 @@
 # Tips
 +	KeyboardOnJump03 54, 1, 193
 # Help
-+	KeyboardOnJump03 51, 1, 350
++	KeyboardOnJump03 51, 1, 500
 # Load
-+	KeyboardOnJump03 55, 1, 351
++	KeyboardOnJump03 55, 1, 501
 # Save
-+	KeyboardOnJump03 56, 1, 352
++	KeyboardOnJump03 56, 1, 502
 # Quickload
-+	KeyboardOnJump03 58, 1, 353
++	KeyboardOnJump03 58, 1, 503
 # Config
-+	KeyboardOnJump03 57, 1, 354
++	KeyboardOnJump03 57, 1, 504
 # Title
-+	KeyboardOnJump03 61, 1, 355
++	KeyboardOnJump03 61, 1, 505
  	Jump 115
  116:
  	If $W(4300) == 65535, 115
@@ -29,7 +29,7 @@
   $W(2152) = 0;
   $W(2115) = 3;
   Return
-+350:
++500:
 + FlagOnJump 1234, 123
 + ResetFlag 1830
 + SetFlag 1228
@@ -144,7 +144,7 @@
         Jump 264
  283:
         Return
-+351:
++501:
 +       ResetFlag 1883
 +       CallRL 315, @ra(load_ret1)
 +*@ra(load_ret1):
@@ -186,7 +186,7 @@
         $W(2147) ++;
         If $W(2147) < 32, 287
         Jump 290
-+352:
++502:
 +       CallRL 315, @ra(save_ret1)
 +*@ra(save_ret1):
 +       CallRL 311, @ra(save_ret2)
@@ -222,7 +222,7 @@
         $W(2147) ++;
         If $W(2147) < 32, 260
         Jump 264
-+353:
++503:
 +       ResetFlag 1883
 +       CallRL 315, @ra(qload_ret1)
 +*@ra(qload_ret1):
@@ -290,7 +290,7 @@
         $W(2147) ++;
         If $W(2147) < 32, 202
         Jump 205
-+354:
++504:
 +       FlagOnJump 1234, 115
 +       ResetFlag 1830
 +       CallRL 315, @ra(config_ret1)
@@ -329,7 +329,7 @@
         CallRL 181, 55
  *55:
         Jump 119
-+355:
++505:
 +       FlagOnJump 1234, 115
 +       ResetFlag 1830
 +       $W(2113) |= 12;
