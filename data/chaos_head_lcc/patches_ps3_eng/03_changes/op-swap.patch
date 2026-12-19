@@ -1,0 +1,22 @@
+# OP change after first scene
+@@ macrosys2.scs
+    dd 917
+    dd -16777216
+    dd 1
+    dd 0
+    dd 22
+-    dd 10
++    dd 0
+    dd -1
+    dd -16777216
+    dd 1
+    dd 0
+    dd 85
+
+# title screen 360 then PS3 OP at idle
+@@ _Startup.scs
+    Call 215
+    Call 221
+-    $W(92) = 1;
++    $W(92) = 0;
+    1:
