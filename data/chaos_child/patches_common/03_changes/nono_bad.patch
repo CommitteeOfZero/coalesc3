@@ -1,0 +1,10 @@
+# Add a 39th trigger, Additional (Type 1), with its flags
+@@ macrosys2.scs
+		dd 407
+		dd 908
+		dd 939
++		dd 1
++		dd 1
++		dd 407
++		dd 950
++		dd -1

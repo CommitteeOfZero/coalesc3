@@ -1,7 +1,7 @@
 # Hana screeching
 # -1 to match the PC overrides
 @@ macrosys2.scs
-+		$W(38) = $$CC_HANA_001 - 1;
++		$W(38) = $$CC_HANA_001;
 +		CallFarRL 6, 455, @ra(bg_1)
 +	*@ra(bg_1):
 +		$W(1022) = 8;
@@ -13,7 +13,7 @@
 +		CallFarRL 6, 501, @ra(finish_1)
 +	*@ra(finish_1):
 		FlagOffJump 449, @ignore
-+		$W(38) = $$CC_HANA_002 - 1;
++		$W(38) = $$CC_HANA_002;
 +		CallFarRL 6, 455, @ra(bg_2)
 +	*@ra(bg_2):
 +		$W(1022) = 8;
@@ -25,7 +25,7 @@
 +		CallFarRL 6, 501, @ra(finish_2)
 +	*@ra(finish_2):
 		FlagOffJump 449, @ignore
-+		$W(38) = $$CC_HANA_003 - 1;
++		$W(38) = $$CC_HANA_003;
 +		CallFarRL 6, 455, @ra(bg_3)
 +	*@ra(bg_3):
 +		$W(1022) = 8;
@@ -39,7 +39,7 @@
 		FlagOffJump 449, @ignore
 		If $W(1151) == 0, @ignore
 	%markers:
-+		$W(38) = $$CC_HANA_004 - 1;
++		$W(38) = $$CC_HANA_004;
 +		CallFarRL 6, 455, @ra(bg_4)
 +	*@ra(bg_4):
 +		$W(1022) = 8;
@@ -51,7 +51,7 @@
 +		CallFarRL 6, 501, @ra(finish_4)
 +	*@ra(finish_4):
 		FlagOffJump 449, @ignore
-+		$W(38) = $$CC_HANA_005 - 1;
++		$W(38) = $$CC_HANA_005;
 +		CallFarRL 6, 455, @ra(bg_5)
 +	*@ra(bg_5):
 +		$W(1022) = 8;
@@ -63,7 +63,7 @@
 +		CallFarRL 6, 501, @ra(finish_5)
 +	*@ra(finish_5):
 		FlagOffJump 449, @ignore
-+		$W(38) = $$CC_HANA_006 - 1;
++		$W(38) = $$CC_HANA_006;
 +		CallFarRL 6, 455, @ra(bg_6)
 +	*@ra(bg_6):
 +		$W(1022) = 8;
@@ -75,7 +75,7 @@
 +		CallFarRL 6, 501, @ra(finish_6)
 +	*@ra(finish_6):
 		FlagOffJump 449, @ignore
-+		$W(38) = $$CC_HANA_007 - 1;
++		$W(38) = $$CC_HANA_007;
 +		CallFarRL 6, 455, @ra(bg_7)
 +	*@ra(bg_7):
 +		$W(1022) = 8;
@@ -90,7 +90,7 @@
 		If $W(1151) == 1, @ignore
 	%markers_:
 +		GetDic 114, 108
-+		$W(38) = $F(108) + $$CC_HANA_008_A - 1;
++		$W(38) = $F(108) + $$CC_HANA_008_A;
 +		CallFarRL 6, 455, @ra(bg_8)
 +	*@ra(bg_8):
 +		$W(1022) = 8;
@@ -103,7 +103,7 @@
 +	*@ra(finish_8):
 		FlagOffJump 449, @ignore
 +		GetDic 115, 108
-+		$W(38) = $F(108) + $$CC_HANA_009_A - 1;
++		$W(38) = $F(108) + $$CC_HANA_009_A;
 +		CallFarRL 6, 455, @ra(bg_9)
 +	*@ra(bg_9):
 +		$W(1022) = 8;
