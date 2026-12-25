@@ -1,0 +1,525 @@
+# Match the scripting of the actual end before the split, except the voicelines
+@@ cc_kn_21.scs
+	*3:
+		CallFarRL 6, 789, 4
+	*4:
++		BGMplay 70
+		AutoSave_FF
+	*5:
+		AutoSaveSetSavePointRL 5
+
+@@ cc_kn_21.scs
+		MesVoiceWait
+		MesSetMesMsb 0, 600
+		MesMain
++		$W(2190) = 32;
++		BGMstop
+	*15:
+		MesSetSavePointRL 15
+		MessWindowOpen
+
+@@ cc_kn_21.scs
+		MesMain
+		MessWindowCloseEx 0
+		MessWindowClosedWait
+-		CallFarRL 6, 753, 16
++		CallFarRL 6, 748, 16
+	*16:
+		$W(38) = 249;
+		CallFarRL 6, 1343, 17
+	*17:
+		$W(1033) = 2;
+-		$W(1038) = 1500;
++		$W(1038) = 2000;
+		$W(1034) = 640;
+-		$W(1035) = 360;
++		$W(1035) = 720;
+		CallFarRL 7, 812, 18
+	*18:
++		Mwait 18, 0
+		CallFarRL 6, 789, 19
+	*19:
++		BGMplay 37
+	*20:
+		MesSetSavePointRL 20
+		MessWindowOpen
+
+@@ cc_kn_21.scs
+		BGload 2, 249
+		$W(4549) = 2;
+		$W(4544) = 1500;
+-		$W(4540) = 360;
++		$W(4540) = 320;
+		$W(4541) = 360;
+		$W(4551) = 1;
+		$W(1022) = 16;
+		CallFarRL 6, 438, 25
+	*25:
+-		MessWindowCloseEx 0
+-		MessWindowClosedWait
+		ResetFlag 2416
+		CallFarRL 6, 95, 26
+	*26:
+-		CHAloadAtlas 64, 1102
++		CHAloadAtlas 64, 2032782
+		CharaLayerLoad
+		$W(5340) = 912;
+		CallFarRL 6, 242, 27
+
+@@ cc_kn_21.scs
+		MessWindowClosedWait
+		CallFarRL 6, 313, 29
+	*29:
++		ResetFlag 2417
++		CallFarRL 6, 96, @ra(r30)
++	*@ra(r30):
++		CHAloadAtlas 128, 722136
++		CharaLayerLoad
++		$W(5380) = 800;
++		CallFarRL 6, 246, @ra(r31)
++	*@ra(r31):
+	*30:
+		MesSetSavePointRL 30
+		MessWindowOpen
+
+@@ cc_kn_21.scs
+		MesVoiceWait
+		Mes2VSetMesMsb 19064, $W(1426), 9, 1300
+		MesMain
++		MessWindowCloseEx 0
++		MessWindowClosedWait
++		CallFarRL 6, 317, @ra(r33)
++	*@ra(r33):
++		ResetFlag 2415
++		CallFarRL 6, 94, @ra(r34)
++	*@ra(r34):
++		CHAloadAtlas 32, 983776
++		CharaLayerLoad
++		$W(5300) = 912;
++		CallFarRL 6, 238, @ra(r35)
++	*@ra(r35):
+	*31:
+		MesSetSavePointRL 31
+		MessWindowOpen
+
+@@ cc_kn_21.scs
+		MesVoiceWait
+		Mes2VSetMesMsb 18999, $W(1407), 7, 1400
+		MesMain
+-		MessWindowCloseEx 0
+-		MessWindowClosedWait
+-		ResetFlag 2417
+-		CallFarRL 6, 96, 32
+-	*32:
+-		CHAloadAtlas 128, 1240
+-		CharaLayerLoad
+-		$W(5380) = 912;
+-		CallFarRL 6, 246, 33
+-	*33:
+	*34:
+		MesSetSavePointRL 34
+		MessWindowOpen
+
+@@ cc_kn_21.scs
+		MesMain
+		MessWindowCloseEx 0
+		MessWindowClosedWait
+-		CallFarRL 6, 317, 35
++		CallFarRL 6, 50, 35
+	*35:
++		SEplay 8, 0
+	*36:
+		MesSetSavePointRL 36
+		MessWindowOpen
+
+@@ cc_kn_21.scs
+	*38:
+		BGload 2, 249
+		$W(4549) = 2;
+-		$W(4544) = 1500;
+-		$W(4540) = 940;
+-		$W(4541) = 360;
++		$W(4544) = 2000;
++		$W(4540) = 0;
++		$W(4541) = 120;
+		$W(4551) = 1;
+		$W(1022) = 16;
+		CallFarRL 6, 438, 39
++	*@ra(r42):
++		CallFarRL 6, 50, @ra(r43)
++	*@ra(r43):
++		SEplay 274, 0
++		CallFarRL 6, 985, @ra(r44)
++	*@ra(r44):
++		CallFarRL 6, 884, 39
+	*39:
+	*40:
+		MesSetSavePointRL 40
+
+@@ cc_kn_21.scs
+		MesMain
+		MessWindowCloseEx 0
+		MessWindowClosedWait
+-		ResetFlag 2401
+-		CallFarRL 6, 9, 42
++		CallFarRL 7, 814, 42
+	*42:
+-		BGload 2, 249
+-		$W(4551) = 1;
+-		$W(1022) = 16;
+-		CallFarRL 6, 438, 43
++		$W(38) = 249;
++		ResetFlag 2415
++		CallFarRL 6, 94, 43
+	*43:
+-		MessWindowCloseEx 0
+-		MessWindowClosedWait
+-		ResetFlag 2414
+-		CallFarRL 6, 93, 44
+-	*44:
+-		CHAloadAtlas 16, 688
++		CHAloadAtlas 32, 3080924
+		CharaLayerLoad
+-		$W(5260) = 640;
+-		CallFarRL 6, 234, 45
++		$W(5300) = 640;
++		$W(51) = 8194;
++		$W(1022) = 16;
++		CallFarRL 7, 826, 45
+	*45:
+	*46:
+		MesSetSavePointRL 46
+
+@@ cc_kn_21.scs
+		MesVoiceWait
+		Mes2VSetMesMsb 19036, $W(1400), 0, 2100
+		MesMain
++		ResetFlag 2415
++		CHAloadAtlas 32, 1508060
++		CharaLayerLoad
++		CallFarRL 6, 238, @ra(r53)
++	*@ra(r53):
+	*48:
+		MesSetSavePointRL 48
+		MessWindowOpen
+
+@@ cc_kn_21.scs
+		MesVoiceWait
+		Mes2VSetMesMsb 19037, $W(1400), 0, 2300
+		MesMain
++		ResetFlag 2415
++		CHAloadAtlas 32, 721630
++		CharaLayerLoad
++		CallFarRL 6, 238, @ra(r56)
++	*@ra(r56):
+	*50:
+		MesSetSavePointRL 50
+		MessWindowOpen
+
+@@ cc_kn_21.scs
+		MesVoiceWait
+		Mes2VSetMesMsb 19038, 0, 0, 2500
+		MesMain
++		MessWindowCloseEx 0
++		MessWindowClosedWait
++		ResetFlag 2401
++		CallFarRL 6, 9, @ra(r59)
++	*@ra(r59):
++		BGload 2, 249
++		$W(4549) = 2;
++		$W(4544) = 2000;
++		$W(4540) = 640;
++		$W(4541) = 0;
++		$W(4551) = 1;
++		$W(1022) = 16;
++		CallFarRL 6, 438, @ra(r60)
++	*@ra(r60):
+	*52:
+		MesSetSavePointRL 52
+		MessWindowOpen
+
+@@ cc_kn_21.scs
+		MesVoiceWait
+		MesSetMesMsb 0, 2900
+		MesMain
++		MessWindowCloseEx 0
++		MessWindowClosedWait
++		CallFarRL 7, 814, @ra(r65)
++	*@ra(r65):
++		$W(38) = 249;
++		ResetFlag 2415
++		CallFarRL 6, 94, @ra(r66)
++	*@ra(r66):
++		CHAloadAtlas 32, 721622
++		CharaLayerLoad
++		$W(5300) = 640;
++		$W(51) = 8194;
++		$W(1022) = 16;
++		CallFarRL 7, 826, @ra(r67)
++	*@ra(r67):
+	*56:
+		MesSetSavePointRL 56
+		MessWindowOpen
+
+@@ cc_kn_21.scs
+		MesVoiceWait
+		MesSetMesMsb 0, 3100
+		MesMain
++		ResetFlag 2415
++		CHAloadAtlas 32, 1245912
++		CharaLayerLoad
++		CallFarRL 6, 238, @ra(r70)
++	*@ra(r70):
+	*58:
+		MesSetSavePointRL 58
+		MessWindowOpen
+
+@@ cc_kn_21.scs
+		MesVoiceWait
+		MesSetMesMsb 0, 3300
+		MesMain
++		ResetFlag 2415
++		CHAloadAtlas 32, 983768
++		CharaLayerLoad
++		CallFarRL 6, 238, @ra(r73)
++	*@ra(r73):
+	*60:
+		MesSetSavePointRL 60
+		MessWindowOpen
+
+@@ cc_kn_21.scs
+		MesVoiceWait
+		MesSetMesMsb 0, 3400
+		MesMain
+-		CallFarRL 6, 305, 61
++		MessWindowCloseEx 0
++		MessWindowClosedWait
++		CallFarRL 6, 748, 61
+	*61:
++		CallFarRL 6, 43, @ra(r76)
++	*@ra(r76):
++		$W(38) = 26;
++		CallFarRL 6, 1343, @ra(r77)
++	*@ra(r77):
++		Mwait 18, 0
++		CallFarRL 6, 787, @ra(r78)
++	*@ra(r78):
++	*@ra(r79):
++		MesSetSavePointRL @ra(r79)
++		MessWindowOpen
++		MessWindowOpenedWait
++		MesVoiceWait
++		MesSetMesMsb 0, 3500
++		MesMain
+		MessWindowCloseEx 0
+		MessWindowClosedWait
+		CallFarRL 6, 753, 62
+	*62:
+-		$W(38) = 38;
++		CallFarRL 6, 43, @ra(r81)
++	*@ra(r81):
++		$W(38) = 36;
+		CallFarRL 6, 1343, 63
+	*63:
+		CallFarRL 6, 789, 64
+
+@@ cc_kn_21.scs
+		MessWindowOpen
+		MessWindowOpenedWait
+		MesVoiceWait
+-		MesSetMesMsb 0, 3500
+-		MesMain
+-	*66:
+-		MesSetSavePointRL 66
+-		MessWindowOpen
+-		MessWindowOpenedWait
+-		MesVoiceWait
+		MesSetMesMsb 0, 3600
+		MesMain
++		MessWindowCloseEx 0
++		MessWindowClosedWait
++		ResetFlag 2401
++		CallFarRL 6, 9, @ra(r85)
++	*@ra(r85):
++		BGload 2, 39
++		$W(4551) = 1;
++		$W(1022) = 16;
++		CallFarRL 6, 438, @ra(r86)
++	*@ra(r86):
+	*67:
+		MesSetSavePointRL 67
+		MessWindowOpen
+
+@@ cc_kn_21.scs
+		MesVoiceWait
+		MesSetMesMsb 0, 3700
+		MesMain
+-		MessWindowCloseEx 0
+-		MessWindowClosedWait
+-		ResetFlag 2415
+-		CallFarRL 6, 94, 68
++		ResetFlag 2414
++		CallFarRL 6, 93, 68
+	*68:
+-		CHAloadAtlas 32, 14
++		CHAloadAtlas 16, 10
+		CharaLayerLoad
+-		$W(5300) = 640;
+-		CallFarRL 6, 238, 69
++		$W(5260) = 912;
++		CallFarRL 6, 234, 69
+	*69:
+	*70:
+		MesSetSavePointRL 70
+
+@@ cc_kn_21.scs
+		MesVoiceWait
+		Mes2VSetMesMsb 18967, $W(1403), 3, 3800
+		MesMain
+-		MessWindowCloseEx 0
+-		MessWindowClosedWait
+-		ResetFlag 2414
+-		CallFarRL 6, 93, 71
++		ResetFlag 2415
++		CallFarRL 6, 94, 71
+	*71:
+-		CHAloadAtlas 16, 688
++		CHAloadAtlas 32, 2032304
+		CharaLayerLoad
+-		$W(5260) = 996;
+-		CallFarRL 6, 234, 72
++		$W(5300) = 480;
++		CallFarRL 6, 238, 72
+	*72:
+	*73:
+		MesSetSavePointRL 73
+
+@@ cc_kn_21.scs
+		MesVoiceWait
+		Mes2VSetMesMsb 19003, $W(1407), 7, 3900
+		MesMain
++		ResetFlag 2414
++		CHAloadAtlas 16, 458754
++		CharaLayerLoad
++		CallFarRL 6, 234, @ra(r94)
++	*@ra(r94):
+	*74:
+		MesSetSavePointRL 74
+		MessWindowOpen
+
+@@ cc_kn_21.scs
+		MesVoiceWait
+		Mes2VSetMesMsb 19039, $W(1400), 0, 4100
+		MesMain
++		ResetFlag 2414
++		CHAloadAtlas 16, 3538944
++		CharaLayerLoad
++		CallFarRL 6, 234, @ra(r97)
++	*@ra(r97):
+	*76:
+		MesSetSavePointRL 76
+		MessWindowOpen
+
+@@ cc_kn_21.scs
+		ResetFlag 2416
+		CallFarRL 6, 95, 77
+	*77:
+-		CHAloadAtlas 64, 234
++		CHAloadAtlas 64, 5308814
+		CharaLayerLoad
+		$W(5340) = 284;
+		CallFarRL 6, 242, 78
+
+@@ cc_kn_21.scs
+		ResetFlag 2401
+		CallFarRL 6, 9, 80
+	*80:
+-		BGload 2, 38
++		BGload 2, 39
+		$W(4549) = 2;
+		$W(4544) = 2500;
+		$W(4540) = -320;
+
+@@ cc_kn_21.scs
+		MesVoiceWait
+		MesSetMesMsb 0, 4400
+		MesMain
+-		MessWindowCloseEx 0
+-		MessWindowClosedWait
+-		ResetFlag 2401
+-		CallFarRL 6, 9, 83
+-	*83:
+-		BGload 2, 38
+-		$W(4551) = 1;
+-		$W(1022) = 16;
+-		CallFarRL 6, 438, 84
+-	*84:
+-		MessWindowCloseEx 0
+-		MessWindowClosedWait
+-		ResetFlag 2417
+-		CallFarRL 6, 96, 85
+-	*85:
+-		CHAloadAtlas 128, 150
+-		CharaLayerLoad
+-		$W(5380) = 368;
+-		CallFarRL 6, 246, 86
+-	*86:
+	*87:
+		MesSetSavePointRL 87
+		MessWindowOpen
+
+@@ cc_kn_21.scs
+		MesVoiceWait
+		Mes2VSetMesMsb 18975, $W(1408), 8, 4500
+		MesMain
++		MessWindowCloseEx 0
++		MessWindowClosedWait
++		CallFarRL 7, 814, @ra(r106)
++	*@ra(r106):
++		$W(38) = 39;
++		ResetFlag 2417
++		CallFarRL 6, 96, @ra(r107)
++	*@ra(r107):
++		CHAloadAtlas 128, 152
++		CharaLayerLoad
++		$W(5380) = 368;
++		$W(51) = 32770;
++		$W(1022) = 16;
++		CallFarRL 7, 826, @ra(r108)
++	*@ra(r108):
+	*88:
+		MesSetSavePointRL 88
+		MessWindowOpen
+
+@@ cc_kn_21.scs
+		MesMain
+		MessWindowCloseEx 0
+		MessWindowClosedWait
+-		ResetFlag 2414
+-		CallFarRL 6, 93, 89
++		ResetFlag 2416
++		CallFarRL 6, 95, 89
+	*89:
+-		CHAloadAtlas 16, 688
++		CHAloadAtlas 64, 721584
+		CharaLayerLoad
+-		$W(5260) = 912;
+-		CallFarRL 6, 234, 90
++		$W(5340) = 800;
++		CallFarRL 6, 242, 90
+	*90:
+	*91:
+		MesSetSavePointRL 91
+
+@@ cc_kn_21.scs
+		MesVoiceWait
+		MesSetMesMsb 0, 5000
+		MesMain
++		ResetFlag 2417
++		CHAloadAtlas 128, 150
++		CharaLayerLoad
++		CallFarRL 6, 246, @ra(r116)
++	*@ra(r116):
+	*95:
+		MesSetSavePointRL 95
+		MessWindowOpen

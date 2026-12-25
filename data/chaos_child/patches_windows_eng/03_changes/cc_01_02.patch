@@ -5,7 +5,7 @@
 	*@ref(next):
 	*@ref(save):
 		MesSetSavePointRL @ref(save)
-+		$W(38) = 896;
++		$W(38) = $$tutorial;
 +		CallFarRL 6, 455, @ra(show)
 +	*@ra(show):
 +		$W(1022) = 16;
