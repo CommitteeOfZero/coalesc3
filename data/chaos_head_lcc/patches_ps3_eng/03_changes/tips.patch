@@ -18,8 +18,9 @@
 @@ CHLCC_AA09.scs
 	Mes2VSetMesScx @ignore, @ignore, @ignore, 362
 	MesMain
+	CallFar 7, 7
+-	SetDic2 27, 20
 +	SetDic2 100, 20
-+	CallFar 6, 732
 
 
 # Added Tip 3: But I refuse
