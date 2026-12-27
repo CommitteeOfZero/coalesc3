@@ -1,9 +1,70 @@
 # Waits for user input on the result screen of the Yes/No trigger
-# also skips the wait with force skip and regular skip
+# also skips the wait with force skip and regular skip (checks if the next line was actually read before)
+
+# $W(7999) - Impacto's "SkipState" ScrWork var
+
+# $W(1530) & $W(1531) are indices of the results of 1st and 2nd Yes/No triggers. 
+# Original game script uses Switch with cases [14;18] for both triggers.
+# "- 14" is used to make it 0-based index
+
+# $W(1532) - bg id of Yes/No trigger 0, 1 - 1st, 2,3 - 2nd
+
 @@ macrosys2.scs
     $W(6433) = 32;
-+   If $F(1233) == 1, 670
-+   If $F(1234) == 1, 670
-+   KeyWait_00 13568, 1
+#   $T(71) 0/1 flag if next line was read before
++   $T(71) = 0;
++   If $W(1532) > 3, @label(waitForUserInput)
+#   $T(70) is tmp backup variable for $W(7998)
++   $T(70) = $W(7998);
++   If $W(1532) < 2, @label(checkForFirstTrigger)
+#   Check if the next line after 2nd yes/no trigger was read before
++   MesViewFlagCheck 7998, 12, $MR[$L(@label(trigger2ResToNextLine))]($W(1531) - 14)
++   Jump @label(saveResult)
++  @label(checkForFirstTrigger):
+#   Check if the next line after 1st yes/no trigger was read before
++       MesViewFlagCheck 7998, 10, $MR[$L(@label(trigger1ResToNextLine))]($W(1530) - 14)
++  @label(saveResult):
+#       Result was stored in the $W(7998), moving it to $T(71) and restoring original value of $W(7998)
++       $T(71) = $W(7998);
++       $W(7998) = $T(70);
+#  Loop that waits for: (Circle/B or X/A) or (SkipAll/ForceSkip) or (SkipRead if next line was read)
++  @label(waitForUserInput):
++       Wait 1
+#       SkipState is SkipAll or ForceSkip
++       If $W(7999) > 1, 670
+#       SkipState is not SkipRead
++       If $W(7999) != 1, @label(checkUserInput)
+#       Else - SkipState is SkipRead
++       If $T(71) == 1, 670
++  @label(checkUserInput):
+#       12288 - Circle/B or X/A
++       KeyOnJump 12288, 1, 670
++       Jump @label(waitForUserInput)
  670:
-        $W(6433) --;
+ 	$W(6433) --;
+ 	Mwait 1, 0
+ 	If $W(6433), 670
+ 	$W(6433) = 0;
+ 	YesNoEnd
+ 	$T(47) = 192;
+ 	CallFarRL 6, 5, 175
+ *175:
+ *176:
+ 	AutoSaveSetSavePointRL 176
+ 	SetSavePointMain
+ 	CallFarRL 6, 1816, 177
+ *177:
+ 	Return
+# Mappings of trigger result indices to line numbers
++  @label(trigger1ResToNextLine):
++    dd 55
++    dd 58
++    dd 57
++    dd 56
++    dd 54
++  @label(trigger2ResToNextLine):
++    dd 48
++    dd 49
++    dd 50
++    dd 47
++    dd 51
