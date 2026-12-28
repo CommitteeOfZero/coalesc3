@@ -1,12 +1,15 @@
 # Waits for user input on the result screen of the Yes/No trigger
 # also skips the wait with force skip and regular skip (checks if the next line was actually read before)
-# F(7999) -  Impacto's "ForceSkip" flag
+# $W(7999) - Impacto's "SkipState" ScrWork var
 @@ macrosys2.scs
     $W(6433) = 32;
-+   If $F(7999) == 1, 670
-+   If $F(1234) == 1, @label(checkReadLine)
++  @label(waitForUserInput):
++       Wait 1
++       If $W(7999) > 1, 670
++       If $W(7999) == 1, @label(checkReadLine)
 +  @label(triggerWait):
-+       KeyWait_00 13568, 1
++       KeyOnJump 12288, 1, 670
++       Jump @label(waitForUserInput)
  670:
  	$W(6433) --;
  	Mwait 1, 0
@@ -24,7 +27,7 @@
  	Return
 +   @label(checkReadLine):
 +       If $W(1532) < 2, @label(checkForFirstTrigger)
-+       If $W(1532) > 4, @label(triggerWait)
++       If $W(1532) > 3, @label(triggerWait)
 +       MesViewFlagCheck 7998, 12, $MR[$L(@label(trigger2ResToNextLine))]($W(1531) - 14)
 +       Jump @label(checkResult)
 +   @label(checkForFirstTrigger):
