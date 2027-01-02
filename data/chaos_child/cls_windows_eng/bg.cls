@@ -895,3 +895,5 @@ CC_HANA_008_A.png
 CC_HANA_008_B.png
 CC_HANA_009_A.png
 CC_HANA_009_B.png
+tutorial.png
+disclaimer.png

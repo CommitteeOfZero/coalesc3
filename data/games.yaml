@@ -40,7 +40,7 @@ chaos_child:
       raw:
         - _system.sct
     - name: windows
-      flag_set: chaos_child_switch
+      flag_set: chaos_child_windows
       charset: chaos_child-extended
       in_fmt: sct
       out_fmt: sct

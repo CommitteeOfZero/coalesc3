@@ -1,0 +1,120 @@
+# System Message for "Kurusu Nono BAD END"
+@@ clrflg.scs
+		ResetFlag 862
+		Return
++	@label(kn_bad_popup):
++		SetPlayMode 0
++		SetFlag 1221
++		SetFlag 1287
++		SetFlag 1282
++		SetFlag 2490
++		MessWindowCloseEx 0
++		MessWindowClosedWait
++		Mwait 60, 0
++		SystemMesInitTitle
++		SystemMesSetMesMsb 0
++		$W(2166) = 31;
++		SystemMesSetMesMsb 2500
++		SystemMesSetMesMsb 100
++		SystemMesInit2 255
++		SystemMesFadeIn
++		SystemMesMain
++		SystemMesFadeOut
++		ResetFlag 1221
++		ResetFlag 1287
++		ResetFlag 1282
++		Return
+
+# Wire into cc_kn_21 if $F[462] is true
+@@ main00.scs
+		Wait 1
++		FlagOnJump 462, @label(kn_bad)
+		ScriptLoad 3, $$cc_kn_20
+		CallFarRL 3, 1, @ref(ra_kn_20)
+	*@ref(ra_kn_20):
+		ThreadControl 6, 0
+		Wait 1
+		ScriptLoad 3, $$clrflg
+		CallFarRL 3, 47, @ref(ra_clrflg)
+	*@ref(ra_clrflg):
+		Jump @ref(finish)
++	@label(kn_bad):
++		ScriptLoad 3, $$cc_kn_21
++		CallFarRL 3, 1, @ra(ra_kn_21)
++	*@ra(ra_kn_21):
++		ThreadControl 6, 0
++		Wait 1
++		ScriptLoad 3, $$clrflg
++		CallFarRL 3, 132, @ra(ra_popup)
++	*@ra(ra_popup):
++		Jump @ref(finish)
+
+# Route's sole negative delusion offers an Additional trigger that sets $F[462] to true
+# Only if Nono Ending has been reached before ($F[809] is true).
+@@ cc_kn_08.scs
+		$W(4551) = 1;
+		$W(1022) = 16;
+		CallFarRL 6, 438, @ref(ra_bg)
+	*@ref(ra_bg):
++		FlagOffJump 809, @label(no_trg)
++		$W(1500) = 39;
++		CallFarRL 7, 1668, @ra(trg_start)
++	*@ra(trg_start):
++	@label(no_trg):
+	*@ref(save):
+		MesSetSavePointRL @ref(save)
++		FlagOffJump 809, @label(no_tuto)
++		$W(38) = $$disclaimer;
++		CallFarRL 6, 455, @ra(show)
++	*@ra(show):
++		$W(1022) = 16;
++		CallFarRL 6, 489, @ra(end)
++	*@ra(end):
++		$W(4548) = 14;
++	@label(no_tuto):
+		MessWindowOpen
+		MessWindowOpenedWait
+		MesVoiceWait
+		Mes2VSetMesMsb 17834, 0, 9, 17200
+
+# Disclaimer stays up through the whole selection, hide additional positive texture
+@@ cc_kn_08.scs
+		MesSetMesMsb 0, 17600
+		MesMain
+		MessWindowCloseEx 0
+		MessWindowClosedWait
++		FlagOffJump 809, @label(vanilla)
++		CallFarRL 7, 1716, @ra(trg_stop)
++	*@ra(trg_stop):
++		CallFarRL 6, 501, @ra(hide)
++	*@ra(hide):
++		JumpTable $W(6932), @label(table)
++	@label(table):
++		Adr @label(vanilla)
++		Adr @label(accept)
++	@label(accept):
++		SetFlag 462
++		MessWindowCloseEx 0
++		MessWindowClosedWait
++		ResetFlag 2404
++		CallFarRL 6, 12, @ra(clear16)
++	*@ra(clear16):
++		$W(61) = 81;
++		CallFarRL 7, 1687, @ra(additional)
++	*@ra(additional):
++	@label(vanilla):
+		CallFarRL 6, 748, @ignore
+
+# Declined additional: clear the trigger after the vanilla delusion end
+@@ cc_kn_08.scs
+		$W(1022) = 64;
+		CallFarRL 6, 438, @ref(ra_fade)
+	*@ref(ra_fade):
+		Mwait 18, 0
+		CallFarRL 7, 1712, @ref(ra_end)
+	*@ref(ra_end):
++		FlagOffJump 809, @label(no_clear)
++		FlagOnJump 462, @label(no_clear)
++		MtrgEnd
++	@label(no_clear):
+		CallFarRL 6, 759, @ignore
